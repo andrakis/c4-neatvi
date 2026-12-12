@@ -123,6 +123,7 @@ int uc_word(char *ln, char *dst, int len, int off, char *ext);
 void term_init(void);
 void term_done(void);
 void term_suspend(void);
+void term_alt(int on);
 void term_str(char *s);
 void term_chr(int ch);
 void term_pos(int r, int c);

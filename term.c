@@ -65,8 +65,16 @@ void term_done(void)
 void term_suspend(void)
 {
 	term_done();
+	term_alt(0);
 	kill(0, SIGSTOP);
+	term_alt(1);
 	term_init();
+}
+
+/* the alternate screen: the shell's screen is as it was when vi ends */
+void term_alt(int on)
+{
+	write(1, on ? "\33[?1049h" : "\33[?1049l", 8);
 }
 
 static long write_fully(int fd, void *buf, long sz)

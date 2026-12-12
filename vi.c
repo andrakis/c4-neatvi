@@ -2217,8 +2217,10 @@ int main(int argc, char *argv[])
 	dir_init();
 	syn_init();
 	tag_init();
-	if (xvis)
+	if (xvis) {
+		term_alt(1);
 		term_init();
+	}
 	signal(SIGPIPE, SIG_IGN);
 	if (!ex_init(argv + i)) {
 		if (xvis)
@@ -2227,8 +2229,10 @@ int main(int argc, char *argv[])
 			ex();
 		ex_done();
 	}
-	if (xvis)
+	if (xvis) {
 		term_done();
+		term_alt(0);
+	}
 	free(w_path);
 	reg_done();
 	syn_done();
