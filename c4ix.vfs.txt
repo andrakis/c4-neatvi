@@ -1,0 +1,5 @@
+# neatvi (ports/neatvi): /bin/vi, and /bin/ex, the same program, which starts
+# in ex's mode by that name. In the desktop's Go menu, Accessories, in a Terminal.
+#@app Accessories|Text Editor (vi)|vi
+vi: c4ix-neatvi.c4r
+ex: ilink(/bin/vi)
