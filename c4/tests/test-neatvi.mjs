@@ -154,8 +154,10 @@ async function session(name, io, ref, list, start) {
   const ok = await drive(name, io, ref, list);
   if (!ok) return giveUp();
   io.type(QUIT);
-  const done = await io.wait(() => { const s = io.screen(); return s && PROMPT.test(s.filter(l => l).pop() || ''); }, 120000);
-  const why = !done ? 'no prompt came back' : start ? restoredNew(io.screen()) : restored(before, io.screen(), 'vi');
+  // waited for whole: the screen vi gives back ends in the prompt vi was typed
+  // at, so a prompt there is not yet the shell's next one
+  let why = 'no screen';
+  await io.wait(() => { const s = io.screen(); if (s) why = start ? restoredNew(s) : restored(before, s, 'vi'); return !why; }, 120000);
   check(!why, `${name}: :q leaves the shell's screen as it was`, why + '\n' + show(io.screen() || [], 'the screen'));
   io.type(`crc32 ${FILE}\n`);
   const re = new RegExp(`^([0-9a-f]{8}) (\\d+) ${FILE.replace('.', '\\.')}$`);
